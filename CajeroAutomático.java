@@ -2,20 +2,16 @@ import java.util.Scanner;
 
 public class CajeroAutomático {
 
-    // Scanner para ingresar datos desde la consola
     static Scanner entrada = new Scanner(System.in);
 
-    // Datos de la cuenta
     static String titular = "Iván Eduardo del Cid Véliz";
     static String numeroCuenta = "20822";
     static final int PIN_CORRECTO = 2026;
 
-    // Datos financieros
     static double saldoInicial = 1000.00;
     static double saldo = saldoInicial;
     static final double COMISION = 10.00;
 
-    // Contadores y acumuladores
     static int depositosExitosos = 0;
     static double totalDepositado = 0.00;
 
@@ -29,18 +25,14 @@ public class CajeroAutomático {
 
     public static void main(String[] args) {
 
-        // Control de acceso
         boolean accesoPermitido = validarAcceso();
 
-        // Si el acceso es incorrecto después de los tres intentos,
-        // el programa termina sin mostrar el menú.
         if (!accesoPermitido) {
             System.out.println("\nLa cuenta ha sido bloqueada durante esta sesión.");
             System.out.println("El programa finalizará.");
             return;
         }
 
-        // Mensaje de bienvenida
         System.out.println("\n=================================");
         System.out.println("     ¡BIENVENIDO AL CAJERO!");
         System.out.println("=================================");
@@ -48,7 +40,6 @@ public class CajeroAutomático {
 
         int opcion;
 
-        // Menú principal
         do {
             mostrarMenu();
 
@@ -103,7 +94,6 @@ public class CajeroAutomático {
                     System.out.println("\nOpción inexistente.");
                     System.out.println("La opción ingresada no es válida.");
 
-                    // Regresa inmediatamente al inicio del menú
                     continue;
             }
 
@@ -111,10 +101,6 @@ public class CajeroAutomático {
 
         entrada.close();
     }
-
-    // ==========================================================
-    // MÉTODO PARA VALIDAR EL ACCESO
-    // ==========================================================
 
     public static boolean validarAcceso() {
 
@@ -133,7 +119,6 @@ public class CajeroAutomático {
                 System.out.println("\nPIN correcto.");
                 System.out.println("Acceso autorizado.");
 
-                // Finaliza anticipadamente el ciclo
                 break;
 
             } else {
@@ -149,8 +134,6 @@ public class CajeroAutomático {
                 }
             }
 
-            // Si llegamos al tercer intento sin acertar,
-            // se retorna false.
             if (intento == 3) {
                 return false;
             }
@@ -158,10 +141,6 @@ public class CajeroAutomático {
 
         return true;
     }
-
-    // ==========================================================
-    // MÉTODO PARA MOSTRAR EL MENÚ
-    // ==========================================================
 
     public static void mostrarMenu() {
 
@@ -177,10 +156,6 @@ public class CajeroAutomático {
         System.out.println("=================================");
     }
 
-    // ==========================================================
-    // MÉTODO PARA CONSULTAR SALDO
-    // ==========================================================
-
     public static void consultarSaldo() {
 
         System.out.println("\n=================================");
@@ -192,15 +167,10 @@ public class CajeroAutomático {
         System.out.printf("Saldo disponible: Q%.2f%n", saldo);
     }
 
-    // ==========================================================
-    // MÉTODO PARA REALIZAR DEPÓSITOS
-    // ==========================================================
-
     public static void depositar() {
 
         double monto;
 
-        // El ciclo continúa hasta recibir un monto válido
         while (true) {
 
             System.out.println("\n=================================");
@@ -222,13 +192,10 @@ public class CajeroAutomático {
 
             } else {
 
-                // Guardamos el saldo antes del depósito
                 double saldoAnterior = saldo;
 
-                // Actualizamos el saldo
                 saldo = saldo + monto;
 
-                // Actualizamos contadores y acumuladores
                 depositosExitosos++;
                 totalDepositado = totalDepositado + monto;
 
@@ -237,22 +204,15 @@ public class CajeroAutomático {
                 System.out.printf("Saldo anterior: Q%.2f%n", saldoAnterior);
                 System.out.printf("Saldo actualizado: Q%.2f%n", saldo);
 
-                // Salimos del while porque el depósito fue válido
                 break;
             }
         }
     }
 
-    // ==========================================================
-    // RETIRO NORMAL
-    // SOBRECARGA 1
-    // ==========================================================
-
     public static boolean retirar(double monto) {
 
         System.out.println("\nProcesando retiro normal...");
 
-        // Validación del monto
         if (monto <= 0) {
 
             System.out.println("Retiro rechazado.");
@@ -287,13 +247,10 @@ public class CajeroAutomático {
 
         } else {
 
-            // Guardamos el saldo anterior
             double saldoAnterior = saldo;
 
-            // Realizamos el retiro
             saldo = saldo - monto;
 
-            // Actualizamos contadores y acumuladores
             retirosExitosos++;
             totalRetirado = totalRetirado + monto;
 
@@ -307,16 +264,10 @@ public class CajeroAutomático {
         }
     }
 
-    // ==========================================================
-    // RETIRO CON COMISIÓN
-    // SOBRECARGA 2
-    // ==========================================================
-
     public static boolean retirar(double monto, double comision) {
 
         System.out.println("\nProcesando retiro con comisión...");
 
-        // Validaciones del retiro
         if (monto <= 0) {
 
             System.out.println("Retiro rechazado.");
@@ -342,10 +293,8 @@ public class CajeroAutomático {
             return false;
         }
 
-        // Se calcula cuánto se descontará realmente del saldo
         double totalDebitado = monto + comision;
 
-        // Verificamos si el saldo cubre el retiro más la comisión
         if (totalDebitado > saldo) {
 
             System.out.println("Retiro rechazado.");
@@ -358,13 +307,10 @@ public class CajeroAutomático {
 
         } else {
 
-            // Guardamos el saldo anterior
             double saldoAnterior = saldo;
 
-            // Descontamos monto + comisión
             saldo = saldo - totalDebitado;
 
-            // Actualizamos contadores y acumuladores
             retirosExitosos++;
             totalRetirado = totalRetirado + monto;
             totalComisiones = totalComisiones + comision;
@@ -379,10 +325,6 @@ public class CajeroAutomático {
             return true;
         }
     }
-
-    // ==========================================================
-    // MÉTODO PARA MOSTRAR EL RESUMEN
-    // ==========================================================
 
     public static void mostrarResumen() {
 
